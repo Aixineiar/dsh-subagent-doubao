@@ -1,0 +1,40 @@
+name: Bug 报告
+description: 报告可复现的缺陷、崩溃或兼容性问题
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请删除日志与配置中的凭据、会话正文和本机路径。
+  - type: input
+    id: plugin-version
+    attributes:
+      label: 插件版本
+      placeholder: "@aixineiar/dsh-subagent-doubao 0.3.2"
+    validations:
+      required: true
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DSH 与 Node 版本
+      placeholder: "DSH 0.3.0-rc.4 / Node 24.22.3"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: "描述最小复现步骤，并说明能否稳定复现。"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期与实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏日志
+      description: 可选。写入 trace 前请确认不含隐私内容。
+      render: text

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "豆包对等代理",
+    "description": "通过 ACP 把豆包 CLI 接为 DSH 中常驻、双向的对等代理，提供五个 doubao_* 工具、MCP 桥接工具、会话恢复、模型发现与并发上限。需要 Windows 与已登录的豆包 CLI。"
+  }
+}

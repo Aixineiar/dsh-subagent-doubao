@@ -1,0 +1,23 @@
+# doubao CLI as a persistent DSH peer agent.
+#
+# One long-lived doubao process per conversation: the ACP session survives turns, so the parent and
+# doubao keep talking inside the same context. Messages cross in both directions at any time —
+# doubao gets `message_parent` / `ask_parent` / `check_messages` / `submit_result` through the MCP
+# server listed in its ACP session, and the parent gets `doubao_send` / `doubao_status`.
+#
+# `-y` (= --dangerously-bypass-approvals-and-sandbox) is the highest permission doubao offers: it
+# drops both the approval prompts and the sandbox. It is mutually exclusive with --permission-mode.
+#
+# `permission: allow` matches that launch: doubao asks for nothing, and a request that still arrives
+# is granted without a round trip through the approval service. The schema default is `ask`, which
+# routes such a request to `ctx.approval` and answers by `approvalFallback` when no turn is open to
+# ask in.
+- insert:
+    - id: doubao-peer
+      name: '@aixineiar/dsh-subagent-doubao'
+      config:
+        args:
+          - -y
+        permission: allow
+        exposeProvider: true
+        model: person-deepseek-v4-1-flash-261017

@@ -1,0 +1,75 @@
+{
+  "name": "@aixineiar/dsh-subagent-doubao",
+  "description": "doubao CLI as a persistent, bidirectional DSH peer agent over ACP, at full permission",
+  "version": "0.3.2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aixineiar/dsh-subagent-doubao.git"
+  },
+  "homepage": "https://github.com/Aixineiar/dsh-subagent-doubao#readme",
+  "bugs": {
+    "url": "https://github.com/Aixineiar/dsh-subagent-doubao/issues"
+  },
+  "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./src/*": "./src/*"
+  },
+  "os": [
+    "win32"
+  ],
+  "engines": {
+    "node": ">=24.0.0",
+    "dsh": ">=0.2.3-alpha.4 <0.4.0-0"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "test:unit": "node --test \"test/unit/*.test.mjs\"",
+    "test:contract": "node --test \"test/contract/*.test.mjs\"",
+    "smoke": "node test/smoke.mjs",
+    "smoke:recovery": "node test/smoke-recovery.mjs",
+    "lint": "oxlint src mcp tools test",
+    "lint:fix": "oxlint --fix src mcp tools test",
+    "audit": "npm audit --omit=dev --omit=peer --registry=https://registry.npmjs.org",
+    "deps:sync": "node tools/sync-deps.mjs",
+    "check:logs": "node tools/session-log.mjs --check",
+    "repair:logs": "node tools/session-log.mjs --fix",
+    "preflight": "node --input-type=module -e \"import{createRequire}from'node:module';const r=createRequire(import.meta.url);let bad=0;for(const p of ['@agentclientprotocol/sdk','@deepseek-ai/dsh-llm','@deepseek-ai/dsh-storage-domain','@deepseek-ai/dsh-subprocess','@deepseek-ai/dsh-tools','@deepseek-ai/schemastery','zod']){try{console.log('OK   '+p+' resolves to '+r.resolve(p))}catch(e){bad++;console.log('FAIL '+p+' cannot resolve: '+(e.code||e.message))}};process.exit(bad===0?0:1)\""
+  },
+  "peerDependencies": {
+    "@agentclientprotocol/sdk": "^1.4.0",
+    "@deepseek-ai/dsh-llm": "^0.2.3-alpha.4 || ^0.3.0-alpha.1",
+    "@deepseek-ai/dsh-storage-domain": "^0.2.3-alpha.4 || ^0.3.0-alpha.1",
+    "@deepseek-ai/dsh-subprocess": "^0.2.3-alpha.4 || ^0.3.0-alpha.1",
+    "@deepseek-ai/dsh-tools": "^0.2.3-alpha.4 || ^0.3.0-alpha.1",
+    "@deepseek-ai/schemastery": "^3.19.0 || ^3.20.0-alpha.4",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "oxlint": "^1.96.0"
+  },
+  "files": [
+    "src",
+    "mcp",
+    "tools",
+    "test",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "platforms": ["win32"]
+    }
+  }
+}

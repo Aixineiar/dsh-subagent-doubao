@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Doubao peer agent",
+    "description": "Runs the doubao CLI over ACP as a persistent, bidirectional DSH peer agent. Adds five doubao_* tools, MCP bridge tools, session recovery, model discovery, and concurrency limits. Requires Windows and a logged-in doubao CLI."
+  }
+}

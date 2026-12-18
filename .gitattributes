@@ -1,0 +1,12 @@
+# Repository-wide line-ending policy: text files are LF in the index and on checkout.
+* text=auto eol=lf
+
+# Binary assets: never line-convert or text-diff.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
