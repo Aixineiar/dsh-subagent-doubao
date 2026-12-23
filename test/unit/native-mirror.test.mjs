@@ -58,7 +58,7 @@ test('a resolved host module is adopted as the host source', async () => {
   resetNativeCache()
   const hostModule = {
     assertUsableCwd: (...args) => args[2],
-    NO_START_CAPABILITIES: { agentOptions: true, agentPreset: false, outputSchema: false, depthLimit: false },
+    NO_START_CAPABILITIES: { agentOptions: true, agentPreset: false, depthLimit: false },
     settleRunResult: async () => ({ output: [], stopReason: 'completed' }),
     subprocessRunHandle: () => ({ id: 'host-handle', dispose: async () => {} }),
   }
@@ -194,6 +194,21 @@ test('a successful attempt coerces a string output to blocks and defaults the re
 
   assert.equal(result.stopReason, 'completed')
   assert.deepEqual(result.output, [{ type: 'text', text: 'a string answer' }])
+})
+
+test('the mirror drops the structured field the 0.4.0 subagent contract no longer has', async () => {
+  const native = await loadMirror()
+
+  const result = await native.settleRunResult({
+    attempt: async () => ({ output: [], stopReason: 'completed', structured: { passed: 3 } }),
+    cancelled: () => false,
+    collectOutput: () => [],
+    signal: new AbortController().signal,
+    onAbort: () => {},
+  })
+
+  assert.equal(result.stopReason, 'completed')
+  assert.equal('structured' in result, false, 'the removed field must not leak through the fallback result')
 })
 
 test('the mirror trims a long failure diagnostic to the 4096 byte cap', async () => {

@@ -271,8 +271,8 @@ function buildState (ctx, config, log) {
   //
   // 0.3.0 changed what `register` returns. It used to be a promise for the handle; now it is the
   // registration's own effect disposer, which is also a thenable that yields that handle. Both shapes
-  // are accepted here, because the plugin still declares compatibility with 0.2.3-alpha.4. Releasing
-  // the registration is not optional on 0.3.0: a projection's state is a counted registration on
+  // are accepted here for registries that still expose the plain promise shape. Releasing the
+  // registration is not optional on 0.3.0+: a projection's state is a counted registration on
   // `ctx.sessionData`, so one this plugin never disposes would keep folding for a plugin that is gone.
   const projections = service(ctx, 'sessionProjections')
   let pointerHandle

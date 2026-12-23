@@ -18,13 +18,13 @@
 
 - **系统**：仅 Windows（`os: ["win32"]`）。
 - **Node.js**：`>=24.0.0`。
-- **DeepSeek Harness**：`>=0.2.3-alpha.4 <0.4.0-0`。
+- **DeepSeek Harness**：`^0.4.0-alpha.1`（当前验证基线：`0.4.0-alpha.1`）。仍在使用 DSH 0.2.x / 0.3.x 时请安装上一版本 `0.3.2`。
 - **豆包 CLI**：需要本机安装并登录（在终端执行 `doubao login`），且支持 `doubao acp serve` 等命令。默认可执行文件位于 `%LOCALAPPDATA%\doubao_cli\app\current\doubao.exe`，可用环境变量 `DOUBAO_EXE` 或配置项 `doubaoExe` 覆盖。
 - 运行所需包列在 `peerDependencies` 中（`@agentclientprotocol/sdk`、DSH 的 LLM / 存储域 / 子进程 / 工具包、`schemastery`、`zod`），由宿主提供。
 
 ## 安装与启用
 
-**从 npm 安装（推荐）**：在 DSH 侧栏的 **插件（Plugins）** 页点 **添加插件（Add plugin）**，输入包名 `@aixineiar/dsh-subagent-doubao`（可带版本，如 `@aixineiar/dsh-subagent-doubao@0.3.2`），确认后安装。或使用 DSH CLI：
+**从 npm 安装（推荐）**：在 DSH 侧栏的 **插件（Plugins）** 页点 **添加插件（Add plugin）**，输入包名 `@aixineiar/dsh-subagent-doubao`（可带版本，如 `@aixineiar/dsh-subagent-doubao@0.4.0`），确认后安装。或使用 DSH CLI：
 
 ```sh
 dsh plugin --profile <profile> add @aixineiar/dsh-subagent-doubao

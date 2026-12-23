@@ -1,7 +1,7 @@
 {
   "name": "@aixineiar/dsh-subagent-doubao",
   "description": "doubao CLI as a persistent, bidirectional DSH peer agent over ACP, at full permission",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Aixineiar/dsh-subagent-doubao.git"
@@ -27,7 +27,7 @@
   ],
   "engines": {
     "node": ">=24.0.0",
-    "dsh": ">=0.2.3-alpha.4 <0.4.0-0"
+    "dsh": "^0.4.0-alpha.1"
   },
   "scripts": {
     "test": "node --test \"test/**/*.test.mjs\"",
@@ -45,11 +45,11 @@
   },
   "peerDependencies": {
     "@agentclientprotocol/sdk": "^1.4.0",
-    "@deepseek-ai/dsh-llm": "^0.2.3-alpha.4 || ^0.3.0-alpha.1",
-    "@deepseek-ai/dsh-storage-domain": "^0.2.3-alpha.4 || ^0.3.0-alpha.1",
-    "@deepseek-ai/dsh-subprocess": "^0.2.3-alpha.4 || ^0.3.0-alpha.1",
-    "@deepseek-ai/dsh-tools": "^0.2.3-alpha.4 || ^0.3.0-alpha.1",
-    "@deepseek-ai/schemastery": "^3.19.0 || ^3.20.0-alpha.4",
+    "@deepseek-ai/dsh-llm": "^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-storage-domain": "^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-subprocess": "^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-tools": "^0.4.0-alpha.1",
+    "@deepseek-ai/schemastery": "^3.20.2-alpha.3",
     "zod": "^4.6.6"
   },
   "devDependencies": {
@@ -64,6 +64,7 @@
     "locale",
     "icon.svg",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "dsh": {

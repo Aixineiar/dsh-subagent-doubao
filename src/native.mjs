@@ -36,7 +36,6 @@ export const DOUBAO_PROJECTION_VERSION = 1
 const NO_START_CAPABILITIES = Object.freeze({
   agentOptions: false,
   agentPreset: false,
-  outputSchema: false,
   depthLimit: false,
 })
 
@@ -145,7 +144,6 @@ async function settleRunResultMirror (parts) {
     const diagnostic = limitDiagnostic(result?.diagnostic)
     return {
       output: asBlocks(result?.output) ?? parts.collectOutput(),
-      ...result?.structured === undefined ? {} : { structured: result.structured },
       ...diagnostic === undefined ? {} : { diagnostic },
       stopReason: typeof result?.stopReason === 'string' ? result.stopReason : 'completed',
     }
