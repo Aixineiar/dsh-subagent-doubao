@@ -31,7 +31,6 @@ test('the provider advertises the out-of-process shape', () => {
   assert.deepEqual(provider.capabilities, {
     agentOptions: false,
     agentPreset: false,
-    outputSchema: false,
     depthLimit: false,
   }, 'another process cannot honour parent-enforced start features')
   // 0.3.0 lets a provider declare `continuable: true` instead of `prepareContinuable()`, and then the
